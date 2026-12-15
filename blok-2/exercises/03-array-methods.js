@@ -26,10 +26,19 @@ console.log('Onder €80:', affordableProducts);
 
 // 2. JOUW BEURT (TODO):
 // a) Gebruik .filter() om een array 'inStockProducts' te maken met alleen producten op voorraad (stock > 0).
+const inStockProducts = catalog.filter((product) => product.stock > 0);
+console.log('Op voorraad', inStockProducts);
 // b) Gebruik .find() om het product met id === 104 op te zoeken in 'webcamProduct',
 //    en zoek ook op id === 999 in 'missingProduct'. Print beide resultaten (wat krijg je bij 999?).
+const webcamProduct = catalog.find((product) => product.id === 104);
+const missingProduct = catalog.find((product) => product.id === 999);
+console.log('104', webcamProduct);
+console.log('999', missingProduct);
 // c) Gebruik .map() om een array 'priceLabels' te maken met strings zoals:
 //    "Mechanisch Toetsenbord (€89.95)" (tip: gebruik product.price.toFixed(2) voor altijd 2 decimalen)
+const priceLabels = catalog.map((product) => product.name + ' (€' + product.price.toFixed(2) + ')');
+console.log(priceLabels);
 // d) Gebruik .some() om te controleren of er minstens één uitverkocht artikel (stock === 0) in catalog zit.
-
+const isUitverkocht = catalog.some((product) => product.stock === 0);
+console.log(isUitverkocht);
 // Schrijf hieronder jouw code:

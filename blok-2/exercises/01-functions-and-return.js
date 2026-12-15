@@ -42,3 +42,11 @@ console.log('Waarde van rightResult:', rightResult); // 50
 // c) Roep beide functies aan en print het eindresultaat.
 
 // Schrijf hieronder jouw code:
+function applyPercentageDiscount(amount, percentage) {
+  const korting = (amount / 100) * percentage;
+  return amount - korting;
+}
+
+const formatEuro = (subtotal) => subtotal.toFixed(2);
+
+console.log(formatEuro(applyPercentageDiscount(120, 15)));
