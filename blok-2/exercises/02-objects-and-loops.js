@@ -39,7 +39,7 @@ console.log('Op voorraad:', getInStockNamesWithLoop(products));
 function calculateTotalStockValue(productlist) {
   let totaalbedrag = 0;
   for (const product of productlist) {
-    let totalPrice = productlist.stock * productlist.price;
+    let totalPrice = product.stock * product.price;
     totaalbedrag = totaalbedrag + totalPrice;
   }
   return totaalbedrag;
