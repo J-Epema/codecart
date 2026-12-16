@@ -68,6 +68,7 @@ export class ShoppingCart {
   // STAP 2 — FADED GUIDANCE: Verwijder een artikel op basis van productId
   // =========================================================================
   removeItemById(productId: number): void {
+    this.items = this.items.filter((item) => item.product.id !== productId);
     // TODO: Gebruik `this.items = this.items.filter(...)` zodat alleen items
     //       overblijven waarvan `item.product.id !== productId`
   }
@@ -85,6 +86,13 @@ export class ShoppingCart {
    */
   applyCoupon(coupon: Coupon): number {
     // TODO: Implementeer de controles (throw new Error), sla activeCoupon op en return het eindbedrag
+    if (coupon.isExpired === true) {
+      throw new Error('Coupon is verlopen');
+    }
+    if (this.getSubtotal() === 0) {
+      throw new Error('Winkelmand is leeg');
+    }
+    const activeCoupon = (this.activeCoupon = coupon);
     return this.getSubtotal();
   }
 
@@ -97,7 +105,13 @@ export class ShoppingCart {
    */
   getFinalTotal(): number {
     // TODO: Bereken het eindbedrag rekening houdend met `this.activeCoupon`
-    return this.getSubtotal();
+    if (this.activeCoupon?.type === 'percentage') {
+      return Math.max(0, this.getSubtotal() * (1 - this.activeCoupon.value / 100));
+    }
+    if (this.activeCoupon?.type === 'fixed') {
+      return Math.max(0, this.getSubtotal() - this.activeCoupon.value);
+    }
+    return Math.max(0, this.getSubtotal());
   }
 
   /**
@@ -105,6 +119,9 @@ export class ShoppingCart {
    */
   isEligibleForFreeShipping(): boolean {
     // TODO: Pas aan zodat bedragen vanaf €50,- recht geven op gratis verzending
+    if (this.getFinalTotal() >= 50) {
+      return true;
+    }
     return false;
   }
 }

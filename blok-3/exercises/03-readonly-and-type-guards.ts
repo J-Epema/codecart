@@ -45,8 +45,18 @@ console.log(describePayment({ ok: false, reason: 'Onvoldoende saldo' }));
 // a) Definieer een discriminated union `StockCheckResult`:
 //    - `{ available: true; remaining: number }`
 //    - `{ available: false; restockDate?: string }`
+type StockCheckResult =
+  { available: true; remaining: number } | { available: false; restockDate?: string };
 // b) Schrijf een functie `formatStockCheck(result: StockCheckResult): string` zonder `any` te gebruiken:
 //    - Bij `available: true` -> bijv. "Op voorraad (nog 4 stuks)"
 //    - Bij `available: false` met `restockDate` -> bijv. "Uitverkocht — verwacht op 20-12-2026"
 //    - Bij `available: false` zonder `restockDate` -> "Tijdelijk uitverkocht"
+function formatStockCheck(result: StockCheckResult): string {
+  if (result.available === true) {
+    return `Op voorraad (nog ${result.remaining} stuks)`;
+  } else if (result.available === false && result.restockDate) {
+    return `Uitverkocht - verwacht op ${result.restockDate}`;
+  }
+  return `Tijdelijk uitverkocht`;
+}
 // c) Test alle drie de varianten met `console.log` en controleer met `npm run typecheck`.
