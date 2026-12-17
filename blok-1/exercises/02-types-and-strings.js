@@ -27,7 +27,11 @@ console.log('Zonder conversie ("2" + 1):', buggyQuantity);
 
 // 2. JOUW BEURT (TODO):
 // a) Zet 'rawQuantityFromInput' om naar een écht getal met Number(...) en sla dit op in 'cleanQuantity'
+let cleanQuantity = Number(rawQuantityFromInput);
 // b) Tel 1 op bij 'cleanQuantity' en sla het resultaat op in 'updatedQuantity' (moet 3 zijn, niet '21'!)
+let updatedQuantity = (cleanQuantity += 1);
 // c) Bereken 'lineTotal' (unitPrice * updatedQuantity) en print het resultaat én het typeof naar de console.
-
+const lineTotal = unitPrice * updatedQuantity;
+console.log('Met conversie:', lineTotal);
+console.log('Type:', typeof lineTotal);
 // Schrijf hieronder jouw code:

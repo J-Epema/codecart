@@ -73,7 +73,7 @@ export class CheckoutService {
         paidAmount: 0,
         status: 'failed',
         message: error instanceof Error ? error.message : 'Onbekende fout tijdens afrekenen.'
-      };
+      }; //                               if ? then : else
     }
   }
 
@@ -109,12 +109,29 @@ export class CheckoutService {
    */
   async validateAndCheckout(input: CheckoutInput): Promise<OrderConfirmation> {
     // TODO: Bouw hier zelfstandig de volledige asynchrone checkout-stroom (met try / catch)!
-    return {
-      orderNumber: 'N/A',
-      paidAmount: 0,
-      status: 'failed',
-      message: 'TODO: Implementeer validateAndCheckout in checkoutService.ts'
-    };
+    try {
+      const notEnough = input.items.filter((item) => item.quantity > 0);
+      if (notEnough.length === 0) {
+        throw new Error('Winkelmand is leeg');
+      }
+      for (const item of input.items) {
+        const available = await verifyStockInWarehouse(item.product.id, item.quantity);
+        if (!available) {
+          throw new Error('Geen voorraad');
+        }
+      } //bereken het totaalbedrag
+      // tel er 2,95 bij op als giftwrap === true
+    } catch (error) {
+      if (error instanceof Error) {
+        return {
+          orderNumber: 'N/A',
+          paidAmount: 0,
+          status: 'failed',
+          message: error.message //'TODO: Implementeer validateAndCheckout in checkoutService.ts'
+        };
+      }
+      return { orderNumber: 'N/A', paidAmount: 0, status: 'confirmed', message: 'string' };
+    }
   }
 
   // =========================================================================
